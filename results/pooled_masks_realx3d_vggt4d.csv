@@ -1,0 +1,6 @@
+dataset,model,score_key,dyn_thresh,epe_thresh,condition,scene,level,frame,n_sequences,n_frames,n_valid,n_gt_dyn,n_gt_static,n_pred_dyn,tp,fp,fn,tn,iou,fpr,miss_rate,iou_all_dynamic,ap,auroc,n_rank_pixels,rank_sampled,partition,unseen_type
+realx3d,vggt4d,dynamic_score,0.5,nan,,,pooled,,132,3676,664718320,0,664718320,44797371,0,44797371,0,619920949,0.0,0.06739301393107384,nan,0.0,nan,nan,13291118,True,all,
+realx3d,vggt4d,dynamic_score,0.5,nan,,,pooled,,78,2256,409012800,0,409012800,28560684,0,28560684,0,380452116,0.0,0.06982833789064792,nan,0.0,nan,nan,8178463,True,heldout,False
+realx3d,vggt4d,dynamic_score,0.5,nan,,,pooled,,2,44,7658112,0,7658112,389499,0,389499,0,7268613,0.0,0.050860969387755105,nan,0.0,nan,nan,152933,True,heldout,True
+realx3d,vggt4d,dynamic_score,0.5,nan,,,pooled,,38,1030,186739000,0,186739000,13232494,0,13232494,0,173506506,0.0,0.07086090211471627,nan,0.0,nan,nan,3733224,True,train,False
+realx3d,vggt4d,dynamic_score,0.5,nan,,,pooled,,14,346,61308408,0,61308408,2614694,0,2614694,0,58693714,0.0,0.04264821229740626,nan,0.0,nan,nan,1226498,True,train,True

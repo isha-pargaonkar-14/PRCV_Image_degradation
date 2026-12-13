@@ -1,0 +1,51 @@
+{
+  "easi3r": {
+    "easi3r_global": {
+      "created": "2026-12-06T10:18:54",
+      "dataset": "sintel",
+      "n_sequences": 16,
+      "percentiles": [
+        1.0,
+        99.0
+      ],
+      "rule": "data.splits.use_for_tuning (train, seen types)",
+      "sample_per_sequence": 500000,
+      "scale": {
+        "cross_att_k_i_mean": [
+          -2.056640625,
+          0.343505859375
+        ],
+        "cross_att_k_i_var": [
+          0.1903076171875,
+          1.087890625
+        ],
+        "cross_att_k_j_mean": [
+          -0.09942626953125,
+          3.626953125
+        ],
+        "cross_att_k_j_var": [
+          0.198486328125,
+          1.8564453125
+        ]
+      },
+      "sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "mountain_1",
+        "shaman_2",
+        "shaman_3",
+        "sleeping_1",
+        "sleeping_2"
+      ]
+    }
+  }
+}

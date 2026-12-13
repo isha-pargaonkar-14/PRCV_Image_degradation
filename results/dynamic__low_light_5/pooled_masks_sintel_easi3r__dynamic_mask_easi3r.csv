@@ -1,0 +1,4 @@
+dataset,model,score_key,dyn_thresh,epe_thresh,condition,scene,level,frame,n_sequences,n_frames,n_valid,n_gt_dyn,n_gt_static,n_pred_dyn,tp,fp,fn,tn,iou,fpr,miss_rate,iou_all_dynamic,ap,auroc,n_rank_pixels,rank_sampled,partition,unseen_type
+sintel,easi3r,dynamic_mask_easi3r,nan,1.0,,,pooled,,23,671,69290703,14585431,54705272,15990570,7143175,8847395,7442256,45857877,0.3048362583326484,0.16172837967061018,0.5102527309614642,0.21049621909594424,nan,nan,0,True,all,
+sintel,easi3r,dynamic_mask_easi3r,nan,1.0,,,pooled,,7,210,20637796,5065450,15572346,6566177,2697346,3868831,2368104,11703515,0.3019096892072233,0.24844239910929283,0.4675012091719393,0.24544529851927988,nan,nan,0,True,heldout,False
+sintel,easi3r,dynamic_mask_easi3r,nan,1.0,,,pooled,,16,461,48652907,9519981,39132926,9424393,4445829,4978564,5074152,34154362,0.3066396662561657,0.12722186937925367,0.5330002234248157,0.1956713706747266,nan,nan,0,True,train,False

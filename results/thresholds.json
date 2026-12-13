@@ -1,0 +1,10 @@
+{
+  "easi3r": {
+    "dynamic_score_unnorm": 0.0810607557495435,
+    "easi3r_global": 0.03933793601452135
+  },
+  "vggt4d": {
+    "dynamic_score": 0.44677734375,
+    "vggt4d_unnorm": -639.7951171875
+  }
+}
