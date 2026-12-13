@@ -1,0 +1,6 @@
+# CPU-only requirements of the demo (python -m scripts.demo). No torch, no GPU, no opencv.
+# scipy is used only if a degradation cue file is missing (degscore/cues.py computes it from RGB).
+numpy
+scipy
+matplotlib
+pyyaml
