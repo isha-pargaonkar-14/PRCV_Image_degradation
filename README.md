@@ -1,5 +1,33 @@
 # When Geometry Breaks: Disentangling Motion and Degradation
 
+CS 5330 Pattern Recognition and Computer Vision (Northeastern University, Fall 2026), Group 6:
+Isha Pargaonkar (degradation study, degradation score and mask correction) and
+Preeta Chatterjee (motion study, geometric score, fusion and degradation-aware threshold).
+
+Training-free 4D extensions of VGGT (VGGT4D, Easi3R) detect moving regions from inconsistent attention.
+We test whether image degradation (blur, haze, low light, noise, JPEG, real smoke) is mistaken for motion,
+whether it hides real motion, and whether either failure can be fixed: a per-pixel degradation score that
+removes degradation-explained motion flags, and a fixed-scale attention + geometric-consistency fusion with a
+degradation-aware threshold. Data: RealX3D (static scenes, real and synthetic degradations), MPI Sintel and
+TUM RGB-D (dynamic scenes).
+
+| Folder | Contents |
+|---|---|
+| `data/`, `degrade/` | dataset loaders, held-out splits, synthetic degradations |
+| `run/` | caching scripts (VGGT, VGGT4D, Easi3R, corrected VGGT4D) and the SLURM pipeline |
+| `eval/` | pose / depth / mask metrics, geometric score, fusion, degradation-aware threshold |
+| `degscore/` | degradation cues, labels and score |
+| `scripts/` | studies, threshold tuning, figures, and the demo (`scripts/demo.py`) |
+| `configs/` | degradation parameters (`degradations.yaml`) and the frozen train / held-out split (`splits.yaml`) |
+| `tests/` | unit tests on synthetic fixtures (no GPU or data needed) |
+| `results/`, `analysis/` | our evaluation outputs: per-sequence CSVs, fitted JSON files and figures behind the numbers in the report |
+
+The commands below write to `<cache_root>/results/` and `<cache_root>/analysis/`; the `results/` and
+`analysis/` folders in this repository are copies of those from our runs, so every reported number can be
+checked without a GPU. The sections are named after the project weeks: Week 2 = the degradation and motion
+studies (report Q1-Q2), Week 3 = degradation mistaken for / hiding motion and the layer study (Q2-Q3),
+Week 4 = degradation score, mask correction, fusion and degradation-aware threshold (Q4-Q6).
+
 ## Demo
 `scripts/demo.py` runs both parts of the project on a few precomputed sequences, on a laptop CPU, in about a
 minute: no GPU, no PyTorch. Our methods are training-free; the only fitted parts are small JSON files (a fixed
@@ -102,9 +130,22 @@ python -m eval.run_realx3d_eval --paths <cfg> --model vggt4d_rerun              
 4. VGGT: git clone https://github.com/facebookresearch/vggt.git ../vggt && pip install -e ../vggt
 5. VGGT4D and Easi3R: clone next to this repo (../VGGT4D, ../Easi3R); Easi3R install steps: see
    [Easi3R (motion-mask baseline)](#easi3r-motion-mask-baseline)
-6. Copy configs/paths_example.yaml to configs/paths_<yourname>.yaml and set your paths
+6. Create `configs/paths_<yourname>.yaml` (git-ignored) with your paths:
+   ```yaml
+   realx3d_root: /path/to/RealX3D
+   sintel_root:  /path/to/MPI-Sintel          # contains training/
+   tum_root:     /path/to/TUM-RGBD            # contains rgbd_dataset_freiburg3_*/
+   cache_root:   /path/to/cache               # all caches, results and figures are written here
+   vggt4d_root:  ../VGGT4D
+   vggt4d_ckpt:  /path/to/VGGT4D/ckpts/model_tracker_fixed_e20.pt
+   easi3r_root:  ../Easi3R                    # optional, this is the default
+   ```
 
 ## Running everything (all weeks, one command)
+The pipeline targets Northeastern's Explorer SLURM cluster. `$WORK/env.sh` is your own environment setup
+script (not in the repository; override with `ENV_SETUP`), and `configs/paths_isha.yaml` stands for your own
+paths config.
+
 `run/pipeline.sh` submits every run of Weeks 1-4 (RealX3D, Sintel and TUM; VGGT, VGGT4D and Easi3R) as SLURM
 jobs with dependencies. Run it from the repo root on a login node:
 ```
@@ -206,9 +247,8 @@ mkdir -p logs && sbatch run/cache_vggt4d_layers.sbatch     # 9 RealX3D condition
 `configs/splits.yaml`, read through `data/splits.py` (`partition(dataset, scene)` -> `train | heldout`,
 `use_for_tuning(...)`). Split by scene (by scene family for Sintel), never by sequence, so the clean and
 degraded captures of a scene are always together. Sintel: 16 train / 7 held-out (cave, market, temple);
-TUM: 4 / 2 (walking_rpy, sitting_xyz). RealX3D scenes are assigned by a stable hash (30% held out) until
-frozen: run `python -m data.splits --paths configs/paths_<name>.yaml` once on the cluster and paste
-the printed lists into `configs/splits.yaml`. Unseen degradation type (never used for tuning): RealX3D
+TUM: 4 / 2 (walking_rpy, sitting_xyz). RealX3D: 10 train / 8 held-out scenes, frozen in `configs/splits.yaml`
+(held out: BlueHawaii, Chocolate, GearWorks, Hinoki, MilkCookie, Popcorn, Sculpture, Ujikintoki). Unseen degradation type (never used for tuning): RealX3D
 `smoke` + synthetic `haze`.
 
 ## Signal check (clean vs degraded, static scenes)
@@ -348,7 +388,7 @@ python -m scripts.final_degradation_eval --paths configs/paths_isha.yaml   # 5. 
   | `downstream` | paired pose / depth / geometry, `vggt4d_<tag>` vs `vggt4d_rerun` | `downstream*.csv` |
 - **For the fusion step (Preeta):** `sequence_score(cache_root, dataset, name, load_model(cache_root)["scorers"]["full"])`
   returns the (S,H,W) degradation score of any cached sequence.
-- **Write-up draft:** `docs/writeup/degradation_study_and_method.md`. The tests are in `tests/test_degscore.py`.
+- Tests: `python -m pytest tests/test_degscore.py -q`.
 
 ## Dynamic-scene datasets (Sintel, TUM RGB-D)
 
@@ -828,6 +868,8 @@ Tests: `python -m pytest tests/test_adaptive_threshold.py -q`.
 ```
 pip install pytest && python -m pytest tests -q
 ```
+On Windows, set `PYTHONUTF8=1` first (`$env:PYTHONUTF8 = "1"` in PowerShell), since some reports contain
+non-ASCII symbols. A few tests assume `/` path separators and fail only on Windows; the full suite passes on Linux.
 
 ## Easi3R (motion-mask baseline)
 
