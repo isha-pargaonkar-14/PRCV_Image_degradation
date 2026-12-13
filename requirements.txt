@@ -1,0 +1,9 @@
+numpy
+pillow
+opencv-python
+scipy
+matplotlib
+pyyaml
+tqdm
+open3d
+huggingface_hub

@@ -1,0 +1,40 @@
+# Fixed held-out split (Week 1). Read it through data/splits.py - do not hard-code scene lists elsewhere.
+#
+# "partition" is train | heldout. It is NOT RealX3D's own train/val (= degraded/clean capture of the
+# same views): both captures of a scene always land in the same partition.
+#
+#   train   : tune thresholds, the fusion rules and the logistic regression (Week 4)
+#   heldout : final numbers only. Do not look at them while tuning.
+#
+# Splits are by SCENE (RealX3D: one scene appears under several conditions, so splitting by sequence
+# would leak), and by scene FAMILY for Sintel (alley_1 / alley_2 share sets and characters).
+#
+# Scenes listed below are fixed explicitly. Any scene NOT listed (RealX3D scene names live on the
+# cluster) is assigned by a stable hash of "<dataset>:<family>" against heldout_fraction, so the
+# assignment never changes between machines or runs. Freeze it into this file once with
+#     python -m data.splits --paths configs/paths_<name>.yaml
+# (prints the full YAML block for every scene it finds) and commit the result.
+
+heldout_fraction: 0.3
+
+sintel:                               # 23 training-set scenes, 10 families
+  train:   [alley_1, alley_2, ambush_2, ambush_4, ambush_5, ambush_6, ambush_7,
+            bamboo_1, bamboo_2, bandage_1, bandage_2, mountain_1,
+            shaman_2, shaman_3, sleeping_1, sleeping_2]
+  heldout: [cave_2, cave_4, market_2, market_5, market_6, temple_2, temple_3]
+
+tum:                                  # TUM is mainly the real-world generalisation check; keep both kinds in each side
+  train:   [fr3_walking_static, fr3_walking_xyz, fr3_walking_halfsphere, fr3_sitting_static]
+  heldout: [fr3_walking_rpy, fr3_sitting_xyz]
+
+realx3d:                              # frozen 2026-12-02 from `python -m data.splits` (10 train / 8 heldout)
+  train:   [Akikaze, Cupcake, Futaba, Koharu, Laboratory, Limon, Midori, Natsume, Shirohana, Tsubaki]
+  heldout: [BlueHawaii, Chocolate, GearWorks, Hinoki, MilkCookie, Popcorn, Sculpture, Ujikintoki]
+
+# Degradation types never used for tuning, for the "generalisation to an unseen degradation type"
+# experiment. Scattering media are held out as a family on both sides, so the real smoke condition
+# is not secretly "seen" through synthetic haze. Sequences with these types are excluded from tuning
+# even when their scene is in the train partition.
+unseen_degradations:
+  realx3d:   [smoke]
+  synthetic: [haze]
