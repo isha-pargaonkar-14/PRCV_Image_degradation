@@ -1,0 +1,393 @@
+{
+  "easi3r": {
+    "dynamic_score": {
+      "all_dynamic_train_mean_iou": 0.2586598690716741,
+      "created": "2026-11-29T02:03:50",
+      "dataset": "sintel",
+      "epe_thresh": 1.0,
+      "fpr_constrained": {
+        "max_static_fpr": 0.1,
+        "threshold": 0.7845907211303711,
+        "train_flagged_frac": 0.0853899233605918,
+        "train_mean_iou": 0.1786529647462266,
+        "train_static_fpr": 0.09706817830526275
+      },
+      "max_iou": {
+        "threshold": 0.34096116493729983,
+        "train_flagged_frac": 0.555573996842573,
+        "train_mean_iou": 0.29844860043097515,
+        "train_static_fpr": 0.574837219799626
+      },
+      "n_candidates": 256,
+      "rule": "fpr_constrained",
+      "static_datasets": [],
+      "static_max_dyn_frac": 0.001,
+      "static_sequences": [
+        "sintel/mountain_1",
+        "sintel/sleeping_1",
+        "sintel/sleeping_2"
+      ],
+      "tuning_sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "shaman_2",
+        "shaman_3"
+      ]
+    },
+    "dynamic_score_unnorm": {
+      "all_dynamic_train_mean_iou": 0.2586598690716741,
+      "created": "2026-11-29T02:05:30",
+      "dataset": "sintel",
+      "epe_thresh": 1.0,
+      "fpr_constrained": {
+        "max_static_fpr": 0.1,
+        "threshold": 0.09178605281254826,
+        "train_flagged_frac": 0.08905527474442586,
+        "train_mean_iou": 0.16257899422006508,
+        "train_static_fpr": 0.09773934391858341
+      },
+      "max_iou": {
+        "threshold": 0.023243312997853056,
+        "train_flagged_frac": 0.7766221451063551,
+        "train_mean_iou": 0.2655601207966962,
+        "train_static_fpr": 0.7515291807281707
+      },
+      "n_candidates": 256,
+      "rule": "fpr_constrained",
+      "static_datasets": [],
+      "static_max_dyn_frac": 0.001,
+      "static_sequences": [
+        "sintel/mountain_1",
+        "sintel/sleeping_1",
+        "sintel/sleeping_2"
+      ],
+      "tuning_sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "shaman_2",
+        "shaman_3"
+      ]
+    },
+    "easi3r_global": {
+      "all_dynamic_train_mean_iou": 0.2586598690716741,
+      "created": "2026-11-29T02:06:53",
+      "dataset": "sintel",
+      "epe_thresh": 1.0,
+      "fpr_constrained": {
+        "max_static_fpr": 0.1,
+        "threshold": 0.0598119629948747,
+        "train_flagged_frac": 0.2090190006529312,
+        "train_mean_iou": 0.23396234490477277,
+        "train_static_fpr": 0.09854404143676322
+      },
+      "max_iou": {
+        "threshold": 0.0,
+        "train_flagged_frac": 0.9673180679625166,
+        "train_mean_iou": 0.2633247479424385,
+        "train_static_fpr": 0.9835634546516936
+      },
+      "n_candidates": 247,
+      "rule": "fpr_constrained",
+      "static_datasets": [],
+      "static_max_dyn_frac": 0.001,
+      "static_sequences": [
+        "sintel/mountain_1",
+        "sintel/sleeping_1",
+        "sintel/sleeping_2"
+      ],
+      "tuning_sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "shaman_2",
+        "shaman_3"
+      ]
+    }
+  },
+  "vggt4d": {
+    "dynamic_score": {
+      "all_dynamic_train_mean_iou": 0.2586598690716741,
+      "created": "2026-12-02T17:15:05",
+      "dataset": "sintel",
+      "epe_thresh": 1.0,
+      "fpr_constrained": {
+        "max_static_fpr": 0.1,
+        "threshold": 0.5380859375,
+        "train_flagged_frac": 0.09992194299921277,
+        "train_mean_iou": 0.24791591137823368,
+        "train_static_fpr": 0.09969433915881712
+      },
+      "max_iou": {
+        "threshold": 0.165771484375,
+        "train_flagged_frac": 0.3496562291745486,
+        "train_mean_iou": 0.4042754171581147,
+        "train_static_fpr": 0.391922151199989
+      },
+      "n_candidates": 255,
+      "rule": "fpr_constrained",
+      "static_datasets": [],
+      "static_max_dyn_frac": 0.001,
+      "static_sequences": [
+        "sintel/mountain_1",
+        "sintel/sleeping_1",
+        "sintel/sleeping_2"
+      ],
+      "tuning_sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "shaman_2",
+        "shaman_3"
+      ]
+    },
+    "fused_lr_deg": {
+      "all_dynamic_train_mean_iou": 0.2586598690716741,
+      "created": "2026-12-06T17:12:30",
+      "dataset": "sintel",
+      "epe_thresh": 1.0,
+      "fpr_constrained": {
+        "max_static_fpr": 0.1,
+        "threshold": 0.7176217815455269,
+        "train_flagged_frac": 0.1931531860984175,
+        "train_mean_iou": 0.48052495419178853,
+        "train_static_fpr": 0.09709833067087612
+      },
+      "max_iou": {
+        "threshold": 0.7136209558038151,
+        "train_flagged_frac": 0.19670253208097102,
+        "train_mean_iou": 0.4805618616412634,
+        "train_static_fpr": 0.10036931138307899
+      },
+      "n_candidates": 256,
+      "rule": "fpr_constrained",
+      "static_datasets": [],
+      "static_max_dyn_frac": 0.001,
+      "static_sequences": [
+        "sintel/mountain_1",
+        "sintel/sleeping_1",
+        "sintel/sleeping_2"
+      ],
+      "tuning_sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "shaman_2",
+        "shaman_3"
+      ]
+    },
+    "fused_rule_mean": {
+      "all_dynamic_train_mean_iou": 0.2586598690716741,
+      "created": "2026-12-02T20:26:52",
+      "dataset": "sintel",
+      "epe_thresh": 1.0,
+      "fpr_constrained": {
+        "max_static_fpr": 0.1,
+        "threshold": 0.7035566336968365,
+        "train_flagged_frac": 0.20454144703008187,
+        "train_mean_iou": 0.411141296563979,
+        "train_static_fpr": 0.09706577412993145
+      },
+      "max_iou": {
+        "threshold": 0.6937957733285194,
+        "train_flagged_frac": 0.21578953134290618,
+        "train_mean_iou": 0.41150290756790003,
+        "train_static_fpr": 0.11128376651731062
+      },
+      "n_candidates": 256,
+      "rule": "fpr_constrained",
+      "static_datasets": [],
+      "static_max_dyn_frac": 0.001,
+      "static_sequences": [
+        "sintel/mountain_1",
+        "sintel/sleeping_1",
+        "sintel/sleeping_2"
+      ],
+      "tuning_sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "shaman_2",
+        "shaman_3"
+      ]
+    },
+    "geometric": {
+      "all_dynamic_train_mean_iou": 0.2586598690716741,
+      "created": "2026-12-02T18:22:45",
+      "dataset": "sintel",
+      "epe_thresh": 1.0,
+      "fpr_constrained": {
+        "max_static_fpr": 0.1,
+        "threshold": 0.3286459796568927,
+        "train_flagged_frac": 0.16923276547483587,
+        "train_mean_iou": 0.25335929146619485,
+        "train_static_fpr": 0.09883795187101439
+      },
+      "max_iou": {
+        "threshold": 0.04535790892208324,
+        "train_flagged_frac": 0.6463345756503306,
+        "train_mean_iou": 0.31355855570473296,
+        "train_static_fpr": 0.6298165023195784
+      },
+      "n_candidates": 252,
+      "rule": "fpr_constrained",
+      "static_datasets": [],
+      "static_max_dyn_frac": 0.001,
+      "static_sequences": [
+        "sintel/mountain_1",
+        "sintel/sleeping_1",
+        "sintel/sleeping_2"
+      ],
+      "tuning_sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "shaman_2",
+        "shaman_3"
+      ]
+    },
+    "vggt4d_global": {
+      "all_dynamic_train_mean_iou": 0.2586598690716741,
+      "created": "2026-12-02T17:37:32",
+      "dataset": "sintel",
+      "epe_thresh": 1.0,
+      "fpr_constrained": {
+        "max_static_fpr": 0.1,
+        "threshold": 0.04526616111397743,
+        "train_flagged_frac": 0.24920778115067205,
+        "train_mean_iou": 0.38994988818225307,
+        "train_static_fpr": 0.09844426816051437
+      },
+      "max_iou": {
+        "threshold": 0.03521859526049857,
+        "train_flagged_frac": 0.30039687042749574,
+        "train_mean_iou": 0.40240422789975006,
+        "train_static_fpr": 0.15201270045688348
+      },
+      "n_candidates": 252,
+      "rule": "fpr_constrained",
+      "static_datasets": [],
+      "static_max_dyn_frac": 0.001,
+      "static_sequences": [
+        "sintel/mountain_1",
+        "sintel/sleeping_1",
+        "sintel/sleeping_2"
+      ],
+      "tuning_sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "shaman_2",
+        "shaman_3"
+      ]
+    },
+    "vggt4d_unnorm": {
+      "all_dynamic_train_mean_iou": 0.2586598690716741,
+      "created": "2026-12-02T17:16:41",
+      "dataset": "sintel",
+      "epe_thresh": 1.0,
+      "fpr_constrained": {
+        "max_static_fpr": 0.1,
+        "threshold": -1066.7441071155024,
+        "train_flagged_frac": 0.22383464157650437,
+        "train_mean_iou": 0.17229453905015488,
+        "train_static_fpr": 0.09871664119075599
+      },
+      "max_iou": {
+        "threshold": -9022.51171875,
+        "train_flagged_frac": 0.9999980473931394,
+        "train_mean_iou": 0.2586576141977701,
+        "train_static_fpr": 1.0
+      },
+      "n_candidates": 256,
+      "rule": "fpr_constrained",
+      "static_datasets": [],
+      "static_max_dyn_frac": 0.001,
+      "static_sequences": [
+        "sintel/mountain_1",
+        "sintel/sleeping_1",
+        "sintel/sleeping_2"
+      ],
+      "tuning_sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "shaman_2",
+        "shaman_3"
+      ]
+    }
+  }
+}

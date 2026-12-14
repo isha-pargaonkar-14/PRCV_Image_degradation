@@ -1,0 +1,137 @@
+{
+  "easi3r": {
+    "easi3r_global": {
+      "created": "2026-11-29T01:22:05",
+      "dataset": "sintel",
+      "n_sequences": 16,
+      "percentiles": [
+        1.0,
+        99.0
+      ],
+      "rule": "data.splits.use_for_tuning (train, seen types)",
+      "sample_per_sequence": 500000,
+      "scale": {
+        "cross_att_k_i_mean": [
+          -2.056640625,
+          0.343505859375
+        ],
+        "cross_att_k_i_var": [
+          0.1903076171875,
+          1.087890625
+        ],
+        "cross_att_k_j_mean": [
+          -0.09942626953125,
+          3.626953125
+        ],
+        "cross_att_k_j_var": [
+          0.198486328125,
+          1.8564453125
+        ]
+      },
+      "sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "mountain_1",
+        "shaman_2",
+        "shaman_3",
+        "sleeping_1",
+        "sleeping_2"
+      ]
+    }
+  },
+  "vggt4d": {
+    "geometric": {
+      "created": "2026-12-02T18:20:00",
+      "dataset": "sintel",
+      "k": 4,
+      "n_sequences": 16,
+      "n_static_pixels": 38760084,
+      "occlusion_tol": 0.1,
+      "photometric": false,
+      "pixels": "GT-static valid pixels (eval.run_mask_eval.gt_for_cache), default epe / occlusions",
+      "rule": "data.splits.use_for_tuning (train, seen types)",
+      "sample_per_sequence": 500000,
+      "sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "mountain_1",
+        "shaman_2",
+        "shaman_3",
+        "sleeping_1",
+        "sleeping_2"
+      ],
+      "sigma": 0.08951132968068122,
+      "sigma_percentile": 95.0,
+      "sigma_photo": null
+    },
+    "vggt4d_global": {
+      "created": "2026-12-02T17:36:02",
+      "dataset": "sintel",
+      "n_sequences": 16,
+      "percentiles": [
+        1.0,
+        99.0
+      ],
+      "rule": "data.splits.use_for_tuning (train, seen types)",
+      "sample_per_sequence": 500000,
+      "scale": {
+        "mean1": [
+          16.894024715423583,
+          24.500786514282225
+        ],
+        "mean2": [
+          11.945913410186767,
+          17.57068502426148
+        ],
+        "mean3": [
+          4.082197933197022,
+          9.47549641609192
+        ],
+        "var1": [
+          0.9221248310804367,
+          2.7731718516349795
+        ],
+        "var3": [
+          0.9521800291538238,
+          4.3426747798919685
+        ]
+      },
+      "sequences": [
+        "alley_1",
+        "alley_2",
+        "ambush_2",
+        "ambush_4",
+        "ambush_5",
+        "ambush_6",
+        "ambush_7",
+        "bamboo_1",
+        "bamboo_2",
+        "bandage_1",
+        "bandage_2",
+        "mountain_1",
+        "shaman_2",
+        "shaman_3",
+        "sleeping_1",
+        "sleeping_2"
+      ]
+    }
+  }
+}
