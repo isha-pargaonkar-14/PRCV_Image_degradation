@@ -22,10 +22,12 @@ TUM RGB-D (dynamic scenes).
 | `scripts/` | studies, threshold tuning, figures, and the demo (`scripts/demo.py`) |
 | `configs/` | degradation parameters (`degradations.yaml`) and the frozen train / held-out split (`splits.yaml`) |
 | `tests/` | unit tests on synthetic fixtures (no GPU or data needed) |
-| `results/`, `analysis/` | our evaluation outputs: per-sequence CSVs, fitted JSON files and figures behind the numbers in the report |
+| `results/isha/` | degradation study outputs (Isha): RealX3D pose / depth / mask CSVs, degradation score fit (`degscore_model.json`), corrected VGGT4D results on the dynamic scenes |
+| `results/preeta/` | motion study outputs (Preeta): mask evaluation (Easi3R / VGGT4D on Sintel), motion analysis, GT alignment, layer study, fusion, degradation vs. motion and the degradation-aware threshold; figures in `results/preeta/figures/` |
+| `analysis/` | degradation study analysis (Isha): degradation study, confusion, layer study, failure cases, final evaluation |
 
-The commands below write to `<cache_root>/results/` and `<cache_root>/analysis/`; the `results/` and
-`analysis/` folders in this repository are copies of those from our runs, so every reported number can be
+The commands below write to `<cache_root>/results/` and `<cache_root>/analysis/`; the `results/isha/`,
+`results/preeta/` and `analysis/` folders in this repository are copies of those from our runs, so every reported number can be
 checked without a GPU. The sections are named after the project weeks: Week 2 = the degradation and motion
 studies (report Q1-Q2), Week 3 = degradation mistaken for / hiding motion and the layer study (Q2-Q3),
 Week 4 = degradation score, mask correction, fusion and degradation-aware threshold (Q4-Q6).
