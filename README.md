@@ -1,8 +1,10 @@
 # When Geometry Breaks: Disentangling Motion and Degradation
 
+Github repo link: https://github.com/isha-pargaonkar-14/PRCV_Image_degradation
+
 CS 5330 Pattern Recognition and Computer Vision (Northeastern University, Fall 2026), Group 6:
-Isha Pargaonkar (degradation study, degradation score and mask correction) and
-Preeta Chatterjee (motion study, geometric score, fusion and degradation-aware threshold).
+Preeta Chatterjee (motion study, geometric score, fusion and degradation-aware threshold) and 
+Isha Pargaonkar (degradation study, degradation score and mask correction).
 
 Training-free 4D extensions of VGGT (VGGT4D, Easi3R) detect moving regions from inconsistent attention.
 We test whether image degradation (blur, haze, low light, noise, JPEG, real smoke) is mistaken for motion,
